@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit — 简历投递记录</title>
+    <script>
+      // Prevent flash of wrong theme on load
+      (function() {
+        const theme = (function() {
+          try {
+            const state = JSON.parse(localStorage.getItem('ui-storage') || '{}');
+            const t = state?.state?.theme;
+            if (t === 'dark') return 'dark';
+            if (t === 'light') return 'light';
+          } catch (_) {}
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        })();
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
