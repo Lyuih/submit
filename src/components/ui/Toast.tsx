@@ -42,9 +42,9 @@ const icons = {
 }
 
 const styles: Record<ToastType, string> = {
-  success: 'border-sage-400/30 bg-ink-800/95',
-  error: 'border-terra-400/30 bg-ink-800/95',
-  info: 'border-blue-400/30 bg-ink-800/95',
+  success: 'border-sage-300 bg-white dark:border-sage-400/30 dark:bg-ink-800/95',
+  error: 'border-terra-300 bg-white dark:border-terra-400/30 dark:bg-ink-800/95',
+  info: 'border-blue-300 bg-white dark:border-blue-400/30 dark:bg-ink-800/95',
 }
 
 const iconColors: Record<ToastType, string> = {
@@ -67,14 +67,14 @@ export function ToastContainer() {
           <div
             key={t.id}
             className={cn(
-              'flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-xl min-w-[300px]',
+              'flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl dark:shadow-2xl backdrop-blur-xl min-w-[300px]',
               'animate-[slide-in-right_0.3s_ease-out]',
               styles[t.type]
             )}
           >
             <Icon className={cn('h-4 w-4 shrink-0', iconColors[t.type])} />
-            <p className="text-sm flex-1 text-ink-100">{t.message}</p>
-            <button onClick={() => removeToast(t.id)} className="text-ink-500 hover:text-ink-300 cursor-pointer transition-colors">
+            <p className="text-sm flex-1 text-ink-900 dark:text-ink-100">{t.message}</p>
+            <button onClick={() => removeToast(t.id)} className="text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300 cursor-pointer transition-colors">
               <X size={14} />
             </button>
           </div>

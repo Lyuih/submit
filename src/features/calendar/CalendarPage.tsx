@@ -71,10 +71,10 @@ export default function CalendarPage() {
 
   const typeStyle = (type: string) => {
     switch (type) {
-      case 'video': return 'bg-sage-400/15 text-sage-400 border-sage-400/20'
-      case 'phone': return 'bg-blue-400/15 text-blue-400 border-blue-400/20'
-      case 'onsite': return 'bg-purple-400/15 text-purple-400 border-purple-400/20'
-      default: return 'bg-ink-400/10 text-ink-400'
+      case 'video': return 'bg-sage-50 text-sage-600 border-sage-200 dark:bg-sage-400/15 dark:text-sage-400 dark:border-sage-400/20'
+      case 'phone': return 'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-400/15 dark:text-blue-400 dark:border-blue-400/20'
+      case 'onsite': return 'bg-purple-50 text-purple-600 border-purple-200 dark:bg-purple-400/15 dark:text-purple-400 dark:border-purple-400/20'
+      default: return 'bg-ink-50 text-ink-600 border-ink-200 dark:bg-ink-400/10 dark:text-ink-400 dark:border-ink-400/20'
     }
   }
 
@@ -92,7 +92,7 @@ export default function CalendarPage() {
       <div className="page-header">
         <h1 className="page-title">面试日历</h1>
         <div className="flex items-center gap-3">
-          <div className="flex rounded-xl bg-ink-800/80 border border-white/[0.04] p-1">
+          <div className="flex rounded-xl bg-ink-100 dark:bg-ink-800/80 border border-black/[0.04] dark:border-white/[0.04] p-1">
             {(['month', 'week', 'day'] as const).map((v) => (
               <button
                 key={v}
@@ -100,8 +100,8 @@ export default function CalendarPage() {
                 className={cn(
                   'px-4 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 cursor-pointer',
                   calendarView === v
-                    ? 'bg-ink-700 text-ink-100 shadow-sm'
-                    : 'text-ink-400 hover:text-ink-200'
+                    ? 'bg-white dark:bg-ink-700 text-ink-900 dark:text-ink-100 shadow-sm'
+                    : 'text-ink-500 dark:text-ink-400 hover:text-ink-800 dark:hover:text-ink-200'
                 )}
               >
                 {v === 'month' ? '月' : v === 'week' ? '周' : '日'}
@@ -119,19 +119,16 @@ export default function CalendarPage() {
         <div className="flex items-center gap-4">
           <button
             onClick={() => navigateDate('prev')}
-            className="p-2 rounded-xl hover:bg-ink-700/50 text-ink-400 hover:text-ink-200 transition-all cursor-pointer"
+            className="p-2 rounded-xl hover:bg-ink-100 dark:hover:bg-ink-700/50 text-ink-500 dark:text-ink-400 hover:text-ink-800 dark:hover:text-ink-200 transition-all cursor-pointer"
           >
             <ChevronLeft size={20} />
           </button>
-          <h2
-            className="text-xl font-bold tracking-tight"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
+          <h2 className="text-xl font-bold tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
             {title}
           </h2>
           <button
             onClick={() => navigateDate('next')}
-            className="p-2 rounded-xl hover:bg-ink-700/50 text-ink-400 hover:text-ink-200 transition-all cursor-pointer"
+            className="p-2 rounded-xl hover:bg-ink-100 dark:hover:bg-ink-700/50 text-ink-500 dark:text-ink-400 hover:text-ink-800 dark:hover:text-ink-200 transition-all cursor-pointer"
           >
             <ChevronRight size={20} />
           </button>
@@ -139,7 +136,6 @@ export default function CalendarPage() {
         <Button variant="secondary" size="sm" onClick={goToToday}>今天</Button>
       </div>
 
-      {/* Calendar Grid */}
       {calendarView === 'month' && (
         <MonthViewComponent
           currentDate={currentDate}
@@ -170,7 +166,6 @@ export default function CalendarPage() {
   )
 }
 
-/* ── Month View ── */
 function MonthViewComponent({
   currentDate, interviews, getApplicationById, getCompanyById,
   onDateClick, onInterviewClick, typeStyle, typeIconMap, formatTime,
@@ -190,19 +185,17 @@ function MonthViewComponent({
 
   return (
     <Card className="overflow-hidden">
-      {/* Header row */}
       <div className="grid grid-cols-7">
         {weekDays.map((d) => (
           <div
             key={d}
-            className="py-3.5 text-center text-[11px] font-bold uppercase tracking-widest text-ink-500 bg-ink-800/30 border-b border-white/[0.03]"
+            className="py-3.5 text-center text-[11px] font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 bg-ink-50 dark:bg-ink-800/30 border-b border-black/[0.03] dark:border-white/[0.03]"
             style={{ fontFamily: 'var(--font-body)' }}
           >
             {d}
           </div>
         ))}
       </div>
-      {/* Day cells */}
       <div className="grid grid-cols-7">
         {days.map((day, i) => {
           const dayInterviews = interviews.filter((iv) => isSameDay(parseISO(iv.scheduled_at), day))
@@ -214,17 +207,17 @@ function MonthViewComponent({
               key={i}
               onClick={() => onDateClick(day)}
               className={cn(
-                'min-h-[108px] p-2.5 border-b border-r border-white/[0.02] cursor-pointer transition-colors duration-150',
-                'hover:bg-ink-700/20',
+                'min-h-[108px] p-2.5 border-b border-r border-black/[0.02] dark:border-white/[0.02] cursor-pointer transition-colors duration-150',
+                'hover:bg-ink-50 dark:hover:bg-ink-700/20',
                 !inMonth && 'opacity-25',
-                today && 'bg-accent-500/5 ring-1 ring-accent-500/10 ring-inset'
+                today && 'bg-accent-50 dark:bg-accent-500/5 ring-1 ring-accent-300 dark:ring-accent-500/10 ring-inset'
               )}
             >
               <span className={cn(
                 'inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-semibold mb-1.5',
                 today && 'bg-accent-500 text-white shadow-md shadow-accent-500/20',
-                !today && inMonth && 'text-ink-300',
-                !today && !inMonth && 'text-ink-600',
+                !today && inMonth && 'text-ink-700 dark:text-ink-300',
+                !today && !inMonth && 'text-ink-300 dark:text-ink-600',
               )}
                 style={{ fontFamily: today ? 'var(--font-body)' : 'var(--font-mono)' }}
               >
@@ -241,7 +234,7 @@ function MonthViewComponent({
                       className={cn(
                         'text-[10px] px-1.5 py-0.5 rounded-md truncate flex items-center gap-1 border',
                         typeStyle(iv.type),
-                        'hover:brightness-125 transition-all'
+                        'hover:brightness-110 transition-all'
                       )}
                     >
                       <span className="shrink-0">{typeIconMap(iv.type)}</span>
@@ -250,7 +243,7 @@ function MonthViewComponent({
                   )
                 })}
                 {dayInterviews.length > 3 && (
-                  <p className="text-[10px] text-ink-500 pl-1 font-medium">
+                  <p className="text-[10px] text-ink-400 dark:text-ink-500 pl-1 font-medium">
                     +{dayInterviews.length - 3} 更多
                   </p>
                 )}
@@ -263,7 +256,6 @@ function MonthViewComponent({
   )
 }
 
-/* ── Time Grid (Week / Day) ── */
 function TimeGridView({
   currentDate, interviews, getApplicationById, getCompanyById,
   onInterviewClick, typeStyle, typeIconMap, isWeek,
@@ -278,51 +270,37 @@ function TimeGridView({
   isWeek: boolean
 }) {
   const days = isWeek ? getWeekDays(currentDate) : [currentDate]
-  const hours = Array.from({ length: 14 }, (_, i) => i + 8) // 8:00 - 21:00
+  const hours = Array.from({ length: 14 }, (_, i) => i + 8)
   const dayLabels = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 
   return (
     <Card className="overflow-hidden">
-      {/* Day headers */}
       <div className={cn(
-        'grid border-b border-white/[0.03] bg-ink-800/20',
+        'grid border-b border-black/[0.03] dark:border-white/[0.03] bg-ink-50 dark:bg-ink-800/20',
         isWeek ? 'grid-cols-[56px_repeat(7,1fr)]' : 'grid-cols-[56px_1fr]'
       )}>
         <div className="py-2" />
         {days.map((day, i) => (
-          <div
-            key={i}
-            className={cn(
-              'py-3 text-center',
-              isToday(day) && 'bg-accent-500/5'
-            )}
-          >
-            <p className="text-[10px] text-ink-500 uppercase tracking-wider font-medium">
+          <div key={i} className={cn('py-3 text-center', isToday(day) && 'bg-accent-50 dark:bg-accent-500/5')}>
+            <p className="text-[10px] text-ink-400 dark:text-ink-500 uppercase tracking-wider font-medium">
               {dayLabels[(day.getDay() + 6) % 7]}
             </p>
-            <p
-              className={cn(
-                'text-lg font-bold mt-0.5',
-                isToday(day) ? 'text-accent-400' : 'text-ink-200'
-              )}
-              style={{ fontFamily: 'var(--font-mono)' }}
-            >
+            <p className={cn(
+              'text-lg font-bold mt-0.5',
+              isToday(day) ? 'text-accent-500 dark:text-accent-400' : 'text-ink-800 dark:text-ink-200'
+            )} style={{ fontFamily: 'var(--font-mono)' }}>
               {day.getDate()}
             </p>
           </div>
         ))}
       </div>
-      {/* Time grid */}
       <div className="overflow-y-auto max-h-[600px]">
         {hours.map((hour) => (
-          <div
-            key={hour}
-            className={cn(
-              'grid border-b border-white/[0.015]',
-              isWeek ? 'grid-cols-[56px_repeat(7,1fr)]' : 'grid-cols-[56px_1fr]'
-            )}
-          >
-            <div className="py-2.5 pr-3 text-right text-[10px] text-ink-500 font-medium">
+          <div key={hour} className={cn(
+            'grid border-b border-black/[0.015] dark:border-white/[0.015]',
+            isWeek ? 'grid-cols-[56px_repeat(7,1fr)]' : 'grid-cols-[56px_1fr]'
+          )}>
+            <div className="py-2.5 pr-3 text-right text-[10px] text-ink-400 dark:text-ink-500 font-medium">
               {`${hour}:00`}
             </div>
             {days.map((day, di) => {
@@ -341,7 +319,7 @@ function TimeGridView({
                         onClick={() => onInterviewClick(iv.application_id)}
                         className={cn(
                           'text-[11px] p-2 rounded-lg mb-0.5 cursor-pointer border transition-all duration-150',
-                          'hover:brightness-125 hover:scale-[1.02]',
+                          'hover:brightness-110 hover:scale-[1.02]',
                           typeStyle(iv.type)
                         )}
                       >

@@ -41,7 +41,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }: ModalProp
         style={{ animation: 'fade-in-up 0.25s ease-out' }}
       >
         {title && (
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.04]">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.04] dark:border-white/[0.04]">
             <h2
               className="text-lg font-bold"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -50,7 +50,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }: ModalProp
             </h2>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-ink-400 hover:text-ink-200 hover:bg-ink-700/50 transition-all cursor-pointer"
+              className="p-2 rounded-xl text-ink-500 dark:text-ink-400 hover:text-ink-700 dark:hover:text-ink-200 hover:bg-ink-100 dark:hover:bg-ink-700/50 transition-all cursor-pointer"
             >
               <X size={16} />
             </button>

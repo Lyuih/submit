@@ -35,7 +35,7 @@ export function ConfirmDialog({
         >
           {title}
         </h3>
-        <p className="mt-2 text-sm text-ink-400">{message}</p>
+        <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">{message}</p>
       </div>
       <div className="mt-6 flex gap-3 justify-center">
         <Button variant="secondary" onClick={onClose}>{cancelText}</Button>

@@ -27,7 +27,7 @@ export function Dropdown({ trigger, children, align = 'right' }: DropdownProps) 
       {open && (
         <div
           className={cn(
-            'absolute top-full mt-2 min-w-[180px] rounded-xl border border-white/[0.04] bg-ink-800 shadow-2xl shadow-black/50 backdrop-blur-xl py-1 z-50',
+            'absolute top-full mt-2 min-w-[180px] rounded-xl border border-black/[0.04] dark:border-white/[0.04] bg-white dark:bg-ink-800 shadow-xl dark:shadow-2xl dark:shadow-black/50 backdrop-blur-xl py-1 z-50',
             'animate-[fade-in-up_0.15s_ease-out]',
             align === 'right' ? 'right-0' : 'left-0'
           )}
@@ -56,7 +56,7 @@ export function DropdownItem({
         'w-full text-left px-4 py-2.5 text-sm transition-colors cursor-pointer',
         danger
           ? 'text-terra-400 hover:bg-terra-500/10'
-          : 'text-ink-300 hover:bg-ink-700/50 hover:text-ink-100'
+          : 'text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-700/50 hover:text-ink-900 dark:hover:text-ink-100'
       )}
     >
       {children}

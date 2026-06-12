@@ -60,7 +60,7 @@ export default function ApplicationListPage() {
       <Card className="p-4 mb-6">
         <div className="flex flex-wrap gap-3">
           <div className="flex-1 min-w-[200px] relative">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
             <Input
               placeholder="搜索公司或职位..."
               value={search}
@@ -97,29 +97,29 @@ export default function ApplicationListPage() {
           {filtered.map((app) => {
             const company = getCompanyById(app.company_id)
             return (
-              <Card key={app.id} className="p-4 hover:shadow-md transition-shadow cursor-pointer" onClick={() => navigate(`/applications/${app.id}`)}>
+              <Card key={app.id} className="p-4 surface-hover transition-shadow cursor-pointer" onClick={() => navigate(`/applications/${app.id}`)}>
                 <div className="flex items-center justify-between">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100 truncate">
+                      <h3 className="text-base font-semibold text-ink-900 dark:text-ink-100 truncate">
                         {company?.name ?? '未知公司'}
                       </h3>
-                      <span className="text-gray-400 dark:text-gray-500">·</span>
-                      <span className="text-sm text-gray-600 dark:text-gray-400 truncate">{app.position}</span>
+                      <span className="text-ink-400 dark:text-ink-500">·</span>
+                      <span className="text-sm text-ink-600 dark:text-ink-400 truncate">{app.position}</span>
                     </div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <StatusBadge status={app.current_status} />
                       <SourceBadge source={app.source} />
-                      <span className="text-xs text-gray-400 dark:text-gray-500">{formatDate(app.updated_at)}</span>
+                      <span className="text-xs text-ink-400 dark:text-ink-500">{formatDate(app.updated_at)}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
                     {app.jd_url && (
-                      <a href={app.jd_url} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-gray-400 hover:text-primary-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                      <a href={app.jd_url} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-ink-400 hover:text-accent-500 hover:bg-ink-50 dark:hover:bg-ink-800 transition-colors">
                         <ExternalLink size={16} />
                       </a>
                     )}
-                    <Dropdown trigger={<button className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"><MoreVertical size={16} /></button>}>
+                    <Dropdown trigger={<button className="p-2 rounded-lg text-ink-400 hover:text-ink-700 dark:hover:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 transition-colors cursor-pointer"><MoreVertical size={16} /></button>}>
                       <DropdownItem onClick={() => navigate(`/applications/${app.id}/edit`)}><Edit size={14} className="inline mr-2" />编辑</DropdownItem>
                       <DropdownItem onClick={() => setDeleteId(app.id)} danger><Trash2 size={14} className="inline mr-2" />删除</DropdownItem>
                     </Dropdown>

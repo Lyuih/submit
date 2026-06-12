@@ -18,7 +18,7 @@ export function AppLayout() {
   }, [initDefaults])
 
   return (
-    <div className="min-h-screen bg-ink-900 text-ink-100">
+    <div className="min-h-screen bg-ink-50 dark:bg-ink-900 text-ink-900 dark:text-ink-100">
       <Sidebar />
       <div className={cn('transition-all duration-300', collapsed ? 'ml-[68px]' : 'ml-60')}>
         <Header />
@@ -27,7 +27,7 @@ export function AppLayout() {
             <div className="flex justify-center py-20">
               <div className="flex flex-col items-center gap-4">
                 <LoadingSpinner size="lg" />
-                <p className="text-sm text-ink-500">加载中...</p>
+                <p className="text-sm text-ink-500 dark:text-ink-400">加载中...</p>
               </div>
             </div>
           }>

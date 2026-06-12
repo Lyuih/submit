@@ -20,7 +20,7 @@ export function Header() {
   )?.[1]
 
   return (
-    <header className="h-16 bg-ink-900/80 backdrop-blur-xl border-b border-white/[0.04] flex items-center justify-between px-6 sticky top-0 z-30">
+    <header className="h-16 bg-white/80 dark:bg-ink-900/80 backdrop-blur-xl border-b border-black/[0.04] dark:border-white/[0.04] flex items-center justify-between px-6 sticky top-0 z-30">
       <div>
         {title && (
           <h1

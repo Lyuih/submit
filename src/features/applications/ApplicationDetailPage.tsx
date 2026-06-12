@@ -122,13 +122,13 @@ export default function ApplicationDetailPage() {
     <div className="page-container max-w-3xl">
       {/* Header */}
       <div className="mb-6">
-        <button onClick={() => navigate('/applications')} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mb-3 cursor-pointer">
+        <button onClick={() => navigate('/applications')} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-ink-400 dark:hover:text-gray-200 mb-3 cursor-pointer">
           <ArrowLeft size={16} /> 返回列表
         </button>
         <div className="flex items-start justify-between flex-wrap gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{company.name}</h1>
-            <p className="text-lg text-gray-600 dark:text-gray-400 mt-1">{app.position}</p>
+            <h1 className="text-2xl font-bold text-ink-900 dark:text-ink-100">{company.name}</h1>
+            <p className="text-lg text-ink-600 dark:text-ink-400 mt-1">{app.position}</p>
             <div className="flex items-center gap-2 mt-2 flex-wrap">
               <StatusBadge status={app.current_status} />
               <SourceBadge source={app.source} />
@@ -144,14 +144,14 @@ export default function ApplicationDetailPage() {
               <Edit size={14} /> 编辑
             </Button>
             <Button variant="outline" size="sm" onClick={() => setShowDeleteDialog(true)}>
-              <Trash2 size={14} className="text-red-500" />
+              <Trash2 size={14} className="text-terra-500 dark:text-terra-400" />
             </Button>
           </div>
         </div>
         {/* Meta info */}
-        <div className="flex flex-wrap gap-4 mt-4 text-sm text-gray-500 dark:text-gray-400">
+        <div className="flex flex-wrap gap-4 mt-4 text-sm text-ink-500 dark:text-ink-400">
           {app.jd_url && (
-            <a href={app.jd_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-primary-600 hover:text-primary-700">
+            <a href={app.jd_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-accent-500 dark:text-accent-400 hover:text-accent-600 dark:hover:text-accent-300">
               <ExternalLink size={14} /> JD 链接
             </a>
           )}
@@ -165,7 +165,7 @@ export default function ApplicationDetailPage() {
       {/* Step Progress */}
       {steps.length > 0 && (
         <Card className="p-5 mb-6">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">流程进度</h2>
+          <h2 className="text-sm font-semibold text-ink-900 dark:text-ink-100 mb-4">流程进度</h2>
           <StepProgressBar
             steps={steps}
             results={app.step_results}
@@ -219,36 +219,36 @@ export default function ApplicationDetailPage() {
       {/* Interviews */}
       <Card className="p-5 mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">面试安排</h2>
+          <h2 className="text-sm font-semibold text-ink-900 dark:text-ink-100">面试安排</h2>
           <Button variant="outline" size="sm" onClick={() => setShowInterviewForm(true)}>
             <Plus size={14} /> 添加面试
           </Button>
         </div>
         {interviews.length === 0 ? (
-          <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-4">暂无面试安排</p>
+          <p className="text-sm text-ink-400 dark:text-ink-500 text-center py-4">暂无面试安排</p>
         ) : (
           <div className="space-y-3">
             {interviews.sort((a, b) => new Date(b.scheduled_at).getTime() - new Date(a.scheduled_at).getTime()).map((i) => (
-              <div key={i.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+              <div key={i.id} className="flex items-center justify-between p-3 rounded-lg bg-ink-50 dark:bg-ink-800">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-lg bg-purple-50 dark:bg-purple-400/10 flex items-center justify-center">
                     {interviewTypeIcon(i.type)}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                      <span className="text-sm font-medium text-ink-900 dark:text-ink-100">
                         {INTERVIEW_TYPE_LABELS[i.type]}
                       </span>
-                      <span className="text-xs px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400">
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-ink-200 dark:bg-ink-700 text-ink-600 dark:text-ink-400">
                         {i.status}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    <p className="text-xs text-ink-500 dark:text-ink-400 mt-0.5">
                       {formatDateTime(i.scheduled_at)}
                       {i.duration_minutes && ` · ${i.duration_minutes}分钟`}
                     </p>
                     {i.location_or_link && (
-                      <p className="text-xs text-gray-400 truncate max-w-xs mt-0.5">{i.location_or_link}</p>
+                      <p className="text-xs text-ink-400 truncate max-w-xs mt-0.5">{i.location_or_link}</p>
                     )}
                   </div>
                 </div>
@@ -272,23 +272,23 @@ export default function ApplicationDetailPage() {
 
       {/* Reviews */}
       <Card className="p-5 mb-6">
-        <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">复盘笔记</h2>
+        <h2 className="text-sm font-semibold text-ink-900 dark:text-ink-100 mb-4">复盘笔记</h2>
         <div className="space-y-3 mb-4">
           {reviews.length === 0 && (
-            <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-4">暂无笔记</p>
+            <p className="text-sm text-ink-400 dark:text-ink-500 text-center py-4">暂无笔记</p>
           )}
           {reviews.map((r) => (
-            <div key={r.id} className="p-3 rounded-lg bg-gray-50 dark:bg-gray-800 group">
+            <div key={r.id} className="p-3 rounded-lg bg-ink-50 dark:bg-ink-800 group">
               <div className="flex items-start justify-between">
-                <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap flex-1">{r.content}</p>
+                <p className="text-sm text-ink-700 dark:text-ink-300 whitespace-pre-wrap flex-1">{r.content}</p>
                 <button
                   onClick={() => deleteReview(r.id)}
-                  className="ml-2 p-1 rounded text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  className="ml-2 p-1 rounded text-ink-400 hover:text-terra-500 dark:hover:text-terra-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                 >
                   <Trash2 size={12} />
                 </button>
               </div>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{formatDate(r.created_at)}</p>
+              <p className="text-xs text-ink-400 dark:text-ink-500 mt-1">{formatDate(r.created_at)}</p>
             </div>
           ))}
         </div>
@@ -297,7 +297,7 @@ export default function ApplicationDetailPage() {
             value={reviewContent}
             onChange={(e) => setReviewContent(e.target.value)}
             placeholder="写点复盘笔记..."
-            className="flex-1 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm resize-none h-20 focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="field resize-none h-20"
           />
           <Button size="sm" onClick={handleAddReview} className="self-end" disabled={!reviewContent.trim()}>
             保存
@@ -307,7 +307,7 @@ export default function ApplicationDetailPage() {
 
       {/* Status Timeline */}
       <Card className="p-5 mb-6">
-        <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">状态变更历史</h2>
+        <h2 className="text-sm font-semibold text-ink-900 dark:text-ink-100 mb-4">状态变更历史</h2>
         <StatusTimeline history={app.status_history || []} createdAt={app.created_at} />
       </Card>
 
@@ -315,11 +315,11 @@ export default function ApplicationDetailPage() {
       <Modal open={showStepDialog} onClose={() => setShowStepDialog(false)} title={`步骤: ${steps[selectedStep ?? 0]?.name ?? ''}`}>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">备注（可选）</label>
+            <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">备注（可选）</label>
             <textarea
               value={stepNote}
               onChange={(e) => setStepNote(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm resize-none h-20"
+              className="w-full rounded-lg border border-ink-200 dark:border-ink-600 bg-white dark:bg-ink-900 px-3 py-2 text-sm resize-none h-20"
               placeholder="面试感受、被拒原因..."
             />
           </div>
@@ -334,7 +334,7 @@ export default function ApplicationDetailPage() {
       {/* Terminate Dialog */}
       <Modal open={showTerminateDialog} onClose={() => setShowTerminateDialog(false)} title="终止投递">
         <div className="space-y-3">
-          <p className="text-sm text-gray-500 dark:text-gray-400">请选择终止原因：</p>
+          <p className="text-sm text-ink-500 dark:text-ink-400">请选择终止原因：</p>
           <div className="space-y-2">
             <Button variant="secondary" className="w-full" onClick={() => handleTerminate('rejected')}>收到拒信</Button>
             <Button variant="secondary" className="w-full" onClick={() => handleTerminate('ghosted')}>默拒/长期无回复</Button>
@@ -347,30 +347,30 @@ export default function ApplicationDetailPage() {
       <Modal open={showInterviewForm} onClose={() => setShowInterviewForm(false)} title="添加面试安排">
         <form onSubmit={handleAddInterview} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">面试时间</label>
-            <input name="scheduled_at" type="datetime-local" required className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" />
+            <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">面试时间</label>
+            <input name="scheduled_at" type="datetime-local" required className="w-full rounded-lg border border-ink-200 dark:border-ink-600 bg-white dark:bg-ink-900 px-3 py-2 text-sm" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">类型</label>
-              <select name="type" className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm">
+              <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">类型</label>
+              <select name="type" className="w-full rounded-lg border border-ink-200 dark:border-ink-600 bg-white dark:bg-ink-900 px-3 py-2 text-sm">
                 <option value="video">视频面试</option>
                 <option value="phone">电话面试</option>
                 <option value="onsite">现场面试</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">时长（分钟）</label>
-              <input name="duration_minutes" type="number" defaultValue={60} className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" />
+              <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">时长（分钟）</label>
+              <input name="duration_minutes" type="number" defaultValue={60} className="w-full rounded-lg border border-ink-200 dark:border-ink-600 bg-white dark:bg-ink-900 px-3 py-2 text-sm" />
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">地点/链接</label>
-            <input name="location_or_link" className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" placeholder="会议室 / Zoom 链接" />
+            <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">地点/链接</label>
+            <input name="location_or_link" className="w-full rounded-lg border border-ink-200 dark:border-ink-600 bg-white dark:bg-ink-900 px-3 py-2 text-sm" placeholder="会议室 / Zoom 链接" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">联系人</label>
-            <input name="contact_person" className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm" placeholder="HR / 面试官" />
+            <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">联系人</label>
+            <input name="contact_person" className="w-full rounded-lg border border-ink-200 dark:border-ink-600 bg-white dark:bg-ink-900 px-3 py-2 text-sm" placeholder="HR / 面试官" />
           </div>
           <div className="flex justify-end gap-3">
             <Button variant="secondary" type="button" onClick={() => setShowInterviewForm(false)}>取消</Button>

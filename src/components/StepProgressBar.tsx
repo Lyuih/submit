@@ -25,16 +25,16 @@ export function StepProgressBar({ steps, results, currentIndex, terminated, term
         let dotStyle: string
         if (isFailed) {
           icon = <X size={12} />
-          dotStyle = 'bg-terra-500/20 text-terra-400 border-terra-500/30'
+          dotStyle = 'bg-terra-50 dark:bg-terra-500/20 text-terra-500 dark:text-terra-400 border-terra-200 dark:border-terra-500/30'
         } else if (isPassed) {
           icon = <Check size={12} />
-          dotStyle = 'bg-sage-500/20 text-sage-400 border-sage-500/30'
+          dotStyle = 'bg-sage-50 dark:bg-sage-500/20 text-sage-500 dark:text-sage-400 border-sage-200 dark:border-sage-500/30'
         } else if (isCurrent) {
           icon = <Circle size={10} className="animate-pulse fill-current" />
-          dotStyle = 'bg-accent-500/20 text-accent-400 border-accent-500/30 shadow-[0_0_12px_rgba(212,120,44,0.15)]'
+          dotStyle = 'bg-accent-50 dark:bg-accent-500/20 text-accent-500 dark:text-accent-400 border-accent-200 dark:border-accent-500/30 shadow-[0_0_12px_rgba(180,100,36,0.12)] dark:shadow-[0_0_12px_rgba(212,120,44,0.15)]'
         } else {
           icon = <Minus size={10} />
-          dotStyle = 'bg-ink-700/50 text-ink-600 border-white/[0.03]'
+          dotStyle = 'bg-ink-50 dark:bg-ink-700/50 text-ink-300 dark:text-ink-600 border-black/[0.04] dark:border-white/[0.03]'
         }
 
         return (
@@ -46,17 +46,17 @@ export function StepProgressBar({ steps, results, currentIndex, terminated, term
               )}>
                 {icon}
               </div>
-              <span className="mt-1.5 text-[10px] text-ink-400 text-center whitespace-nowrap font-medium">
+              <span className="mt-1.5 text-[10px] text-ink-500 dark:text-ink-400 text-center whitespace-nowrap font-medium">
                 {step.name}
               </span>
-              <span className="text-[9px] text-ink-600">
+              <span className="text-[9px] text-ink-400 dark:text-ink-600">
                 {STEP_TYPE_LABELS[step.type]}
               </span>
             </div>
             {i < steps.length - 1 && (
               <div className={cn(
                 'h-px flex-1 mx-1 mt-3.5',
-                isPassed ? 'bg-sage-400/30' : 'bg-white/[0.03]'
+                isPassed ? 'bg-sage-300 dark:bg-sage-400/30' : 'bg-black/[0.04] dark:bg-white/[0.03]'
               )} />
             )}
           </div>

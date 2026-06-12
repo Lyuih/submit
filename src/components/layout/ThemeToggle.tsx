@@ -23,7 +23,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={cycle}
-      className="p-2 rounded-xl text-ink-400 hover:text-ink-200 hover:bg-ink-700/50 transition-all duration-200 cursor-pointer"
+      className="p-2 rounded-xl text-ink-500 dark:text-ink-400 hover:text-ink-700 dark:hover:text-ink-200 hover:bg-ink-100 dark:hover:bg-ink-700/50 transition-all duration-200 cursor-pointer"
       title={`当前: ${themes.find((t) => t.key === current)?.label}`}
     >
       <Icon size={17} />
