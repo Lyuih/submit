@@ -25,13 +25,20 @@ import {
 } from 'lucide-react'
 
 export default function ApplicationDetailPage() {
-  const { id } = useParams<{ id: string }>()
+  const { id } = useParams()
   const navigate = useNavigate()
-  const app = useApplicationStore((s) => s.getApplicationById(id || ''))
-  const company = useCompanyStore((s) => app ? s.getCompanyById(app.company_id) : undefined)
-  const template = useTemplateStore((s) => app?.template_id ? s.getTemplateById(app.template_id) : undefined)
-  const interviews = useInterviewStore((s) => app ? s.getInterviewsByApplication(app.id) : [])
-  const reviews = useReviewStore((s) => app ? s.getReviewsByApplication(app.id) : [])
+
+  // Read full lists and filter locally (avoids cross-store selector issues)
+  const applications = useApplicationStore((s) => s.applications)
+  const app = applications.find((a) => a.id === id)
+  const companies = useCompanyStore((s) => s.companies)
+  const company = app ? companies.find((c) => c.id === app.company_id) : undefined
+  const templates = useTemplateStore((s) => s.templates)
+  const template = app?.template_id ? templates.find((t) => t.id === app.template_id) : undefined
+  const allInterviews = useInterviewStore((s) => s.interviews)
+  const interviews = app ? allInterviews.filter((i) => i.application_id === app.id) : []
+  const allReviews = useReviewStore((s) => s.reviews)
+  const reviews = app ? allReviews.filter((r) => r.application_id === app.id) : []
   const advanceStep = useApplicationStore((s) => s.advanceStep)
   const updateStatus = useApplicationStore((s) => s.updateStatus)
   const deleteApplication = useApplicationStore((s) => s.deleteApplication)

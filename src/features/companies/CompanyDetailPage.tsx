@@ -10,15 +10,30 @@ import { formatDate } from '@/lib/date'
 import { ArrowLeft, Edit, Plus, MapPin, Building2, Briefcase } from 'lucide-react'
 
 export default function CompanyDetailPage() {
-  const { id } = useParams<{ id: string }>()
+  const { id } = useParams()
   const navigate = useNavigate()
-  const company = useCompanyStore((s) => s.getCompanyById(id || ''))
-  const applications = useApplicationStore((s) => company ? s.getApplicationsByCompany(company.id) : [])
+
+  // Defensive: get company by reading from the full list
+  const companies = useCompanyStore((s) => s.companies)
+  const company = companies.find((c) => c.id === id)
+
+  // Get applications for this company
+  const applications = useApplicationStore((s) =>
+    id ? s.applications.filter((a) => a.company_id === id) : []
+  )
+
+  if (!id) {
+    return (
+      <div className="page-container">
+        <EmptyState title="无效链接" description="缺少公司 ID 参数" action={<Button onClick={() => navigate('/companies')}><ArrowLeft size={16} />返回列表</Button>} />
+      </div>
+    )
+  }
 
   if (!company) {
     return (
       <div className="page-container">
-        <EmptyState title="未找到公司" description="该公司可能已被删除" action={<Button onClick={() => navigate('/companies')}><ArrowLeft size={16} />返回列表</Button>} />
+        <EmptyState title="未找到公司" description={`ID: ${id}`} action={<Button onClick={() => navigate('/companies')}><ArrowLeft size={16} />返回列表</Button>} />
       </div>
     )
   }
@@ -60,7 +75,7 @@ export default function CompanyDetailPage() {
       ) : (
         <div className="space-y-3">
           {applications.sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()).map((app) => (
-            <Card key={app.id} className="p-4 hover:shadow-md transition-shadow cursor-pointer" onClick={() => navigate(`/applications/${app.id}`)}>
+            <Card key={app.id} className="p-4 cursor-pointer" hover onClick={() => navigate(`/applications/${app.id}`)}>
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-medium text-ink-900 dark:text-ink-100">{app.position}</h3>

@@ -35,7 +35,8 @@ export default function CompanyFormPage() {
   const isEdit = !!id
   const navigate = useNavigate()
 
-  const existing = useCompanyStore((s) => id ? s.getCompanyById(id) : undefined)
+  const companies = useCompanyStore((s) => s.companies)
+  const existing = id ? companies.find((c) => c.id === id) : undefined
   const addCompany = useCompanyStore((s) => s.addCompany)
   const updateCompany = useCompanyStore((s) => s.updateCompany)
 

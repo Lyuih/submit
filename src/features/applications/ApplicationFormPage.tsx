@@ -17,7 +17,8 @@ export default function ApplicationFormPage() {
   const isEdit = !!id
   const navigate = useNavigate()
 
-  const existing = useApplicationStore((s) => id ? s.getApplicationById(id) : undefined)
+  const applications = useApplicationStore((s) => s.applications)
+  const existing = id ? applications.find((a) => a.id === id) : undefined
   const addApplication = useApplicationStore((s) => s.addApplication)
   const updateApplication = useApplicationStore((s) => s.updateApplication)
   const companies = useCompanyStore((s) => s.companies)
