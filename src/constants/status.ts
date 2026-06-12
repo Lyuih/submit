@@ -10,12 +10,18 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
 }
 
 export const STATUS_COLORS: Record<ApplicationStatus, string> = {
-  pending_feedback: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
-  in_progress: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-  terminated: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
-  offer: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  accepted: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',
-  withdrawn: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
+  pending_feedback:
+    'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  in_progress:
+    'bg-blue-400/10 text-blue-400 border-blue-400/20',
+  terminated:
+    'bg-terra-400/10 text-terra-400 border-terra-400/20',
+  offer:
+    'bg-sage-400/10 text-sage-400 border-sage-400/20',
+  accepted:
+    'bg-emerald-400/10 text-emerald-400 border-emerald-400/20',
+  withdrawn:
+    'bg-ink-400/10 text-ink-400 border-ink-400/15',
 }
 
 export const TERMINATION_REASON_LABELS = {
@@ -33,9 +39,9 @@ export const STEP_TYPE_LABELS = {
 } as const
 
 export const STEP_TYPE_COLORS = {
-  screening: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  test: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400',
-  interview: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
-  hr: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400',
-  offer: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+  screening: 'text-ink-400 bg-ink-700/50',
+  test: 'text-amber-400 bg-amber-500/10',
+  interview: 'text-blue-400 bg-blue-400/10',
+  hr: 'text-purple-400 bg-purple-400/10',
+  offer: 'text-sage-400 bg-sage-400/10',
 } as const

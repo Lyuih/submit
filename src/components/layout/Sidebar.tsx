@@ -27,18 +27,22 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        'fixed left-0 top-0 z-40 h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col transition-all duration-200',
-        collapsed ? 'w-16' : 'w-60'
+        'fixed left-0 top-0 z-40 h-screen flex flex-col transition-all duration-300',
+        'bg-ink-900/95 backdrop-blur-xl border-r border-white/[0.05]',
+        collapsed ? 'w-[68px]' : 'w-60'
       )}
     >
       {/* Logo */}
-      <div className="flex items-center h-16 px-4 border-b border-gray-200 dark:border-gray-800">
+      <div className="flex items-center h-16 px-4 border-b border-white/[0.04]">
         <div className="flex items-center gap-3 overflow-hidden">
-          <div className="h-8 w-8 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold text-sm shrink-0">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-lg shadow-accent-500/20">
             S
           </div>
           {!collapsed && (
-            <span className="text-lg font-bold text-gray-900 dark:text-gray-100 whitespace-nowrap">
+            <span
+              className="text-lg font-bold whitespace-nowrap tracking-tight"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
               Submit
             </span>
           )}
@@ -46,7 +50,7 @@ export function Sidebar() {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 py-4 px-2 space-y-1">
+      <nav className="flex-1 py-5 px-3 space-y-1">
         {navItems.map(({ to, icon: Icon, label }) => {
           const isActive = to === '/'
             ? location.pathname === '/'
@@ -56,13 +60,19 @@ export function Sidebar() {
               key={to}
               to={to}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group',
                 isActive
-                  ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                  ? 'bg-accent-500/10 text-accent-400 border border-accent-500/15 shadow-[0_0_20px_rgba(212,120,44,0.06)_inset]'
+                  : 'text-ink-400 hover:text-ink-200 hover:bg-ink-700/50'
               )}
             >
-              <Icon size={20} className="shrink-0" />
+              <Icon
+                size={20}
+                className={cn(
+                  'shrink-0 transition-colors duration-200',
+                  isActive ? 'text-accent-400' : 'text-ink-500 group-hover:text-ink-300'
+                )}
+              />
               {!collapsed && <span className="whitespace-nowrap">{label}</span>}
             </NavLink>
           )
@@ -70,12 +80,12 @@ export function Sidebar() {
       </nav>
 
       {/* Collapse button */}
-      <div className="p-2 border-t border-gray-200 dark:border-gray-800">
+      <div className="p-3 border-t border-white/[0.04]">
         <button
           onClick={toggle}
-          className="w-full flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-center p-2 rounded-xl text-ink-500 hover:text-ink-300 hover:bg-ink-700/50 transition-all duration-200 cursor-pointer"
         >
-          {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+          {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
         </button>
       </div>
     </aside>

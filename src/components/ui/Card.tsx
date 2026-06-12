@@ -1,13 +1,14 @@
 import { cn } from '@/lib/cn'
 import type { HTMLAttributes } from 'react'
 
-export function Card({ className, children, ...props }: HTMLAttributes<HTMLDivElement>) {
+interface CardProps extends HTMLAttributes<HTMLDivElement> {
+  hover?: boolean
+}
+
+export function Card({ className, hover, children, ...props }: CardProps) {
   return (
     <div
-      className={cn(
-        'rounded-xl border bg-white dark:bg-gray-900 dark:border-gray-800 shadow-sm',
-        className
-      )}
+      className={cn('surface', hover && 'surface-hover', className)}
       {...props}
     >
       {children}

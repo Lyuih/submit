@@ -1,47 +1,300 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════
+   Warm Editorial Noir — Design System
+   ═══════════════════════════════════════════════ */
+
 @theme {
-  --color-primary-50: #eef2ff;
-  --color-primary-100: #e0e7ff;
-  --color-primary-200: #c7d2fe;
-  --color-primary-300: #a5b4fc;
-  --color-primary-400: #818cf8;
-  --color-primary-500: #6366f1;
-  --color-primary-600: #4f46e5;
-  --color-primary-700: #4338ca;
-  --color-primary-800: #3730a3;
-  --color-primary-900: #312e81;
-  --color-primary-950: #1e1b4b;
+  /* ── Warm Ink Palette ── */
+  --color-ink-900: #0f0d0b;
+  --color-ink-800: #1a1714;
+  --color-ink-750: #221f1c;
+  --color-ink-700: #2d2a26;
+  --color-ink-600: #3d3935;
+  --color-ink-500: #5c5650;
+  --color-ink-400: #8a8278;
+  --color-ink-300: #b5aca0;
+  --color-ink-200: #d6cfc5;
+  --color-ink-100: #f0e8dc;
+  --color-ink-50: #f7f3eb;
 
-  --color-success-50: #f0fdf4;
-  --color-success-500: #22c55e;
-  --color-success-600: #16a34a;
+  /* ── Warm Amber Accent ── */
+  --color-accent-50: #fdf6ee;
+  --color-accent-100: #fae8d6;
+  --color-accent-200: #f4cfaa;
+  --color-accent-300: #edaf74;
+  --color-accent-400: #e59346;
+  --color-accent-500: #d4782c;
+  --color-accent-600: #b86424;
+  --color-accent-700: #944e1f;
+  --color-accent-800: #753f1e;
+  --color-accent-900: #5e341c;
 
-  --color-warning-50: #fffbeb;
-  --color-warning-500: #f59e0b;
-  --color-warning-600: #d97706;
+  /* ── Sage Green (success) ── */
+  --color-sage-50: #f4f7f1;
+  --color-sage-100: #e6ede0;
+  --color-sage-200: #cedcc3;
+  --color-sage-300: #aec69c;
+  --color-sage-400: #8faf78;
+  --color-sage-500: #729558;
+  --color-sage-600: #5a7a43;
+  --color-sage-700: #476035;
+  --color-sage-800: #3b4e2d;
+  --color-sage-900: #324127;
 
-  --color-danger-50: #fef2f2;
-  --color-danger-500: #ef4444;
-  --color-danger-600: #dc2626;
+  /* ── Terracotta (danger) ── */
+  --color-terra-50: #fdf5f3;
+  --color-terra-100: #fae9e5;
+  --color-terra-200: #f4d2ca;
+  --color-terra-300: #eab0a1;
+  --color-terra-400: #dd8671;
+  --color-terra-500: #cc6047;
+  --color-terra-600: #b54a35;
+  --color-terra-700: #963b2b;
+  --color-terra-800: #7c3327;
+  --color-terra-900: #672e24;
+
+  /* ── Typography ── */
+  --font-display: 'Noto Serif SC', 'Georgia', serif;
+  --font-body: 'DM Sans', 'SF Pro Text', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+  --font-sans: 'DM Sans', 'SF Pro Text', system-ui, sans-serif;
 }
+
+/* ═══════════════════════════════════════════════
+   Base Layer
+   ═══════════════════════════════════════════════ */
 
 @layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) var(--color-ink-800);
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--color-ink-800);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-ink-600);
+    border-radius: 3px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-500);
+  }
+
+  html {
+    font-family: var(--font-body);
+    background: #0f0d0b;
+    color: #f0e8dc;
+  }
+
+  html.light {
+    background: #f7f3eb;
+    color: #2d2a26;
+  }
+
+  html.light *::-webkit-scrollbar-track {
+    background: #e6e0d8;
+  }
+  html.light *::-webkit-scrollbar-thumb {
+    background: #c5beb5;
+  }
+
   body {
-    @apply antialiased;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   }
 }
+
+/* ═══════════════════════════════════════════════
+   Component Layer
+   ═══════════════════════════════════════════════ */
 
 @layer components {
   .page-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8;
   }
 
   .page-header {
-    @apply mb-6 flex items-center justify-between flex-wrap gap-4;
+    @apply mb-8 flex items-center justify-between flex-wrap gap-4;
   }
 
   .page-title {
-    @apply text-2xl font-bold text-gray-900 dark:text-gray-100;
+    font-family: var(--font-display);
+    @apply text-3xl font-black tracking-tight;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Card Surface ── */
+  .surface {
+    @apply rounded-2xl border;
+    background: linear-gradient(145deg, #1e1b18 0%, #191614 100%);
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.03) inset,
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .light .surface {
+    background: linear-gradient(145deg, #fdfaf5 0%, #f5efe4 100%);
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.8) inset,
+      0 2px 12px rgba(0, 0, 0, 0.04),
+      0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  /* ── Surface Interactive ── */
+  .surface-hover {
+    @apply transition-all duration-300 cursor-pointer;
+  }
+  .surface-hover:hover {
+    transform: translateY(-1px);
+    border-color: rgba(212, 120, 44, 0.2);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 8px 32px rgba(0, 0, 0, 0.5),
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(212, 120, 44, 0.06);
+  }
+
+  .light .surface-hover:hover {
+    border-color: rgba(180, 100, 36, 0.25);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 4px 16px rgba(0, 0, 0, 0.06),
+      0 0 0 1px rgba(180, 100, 36, 0.1);
+  }
+
+  /* ── Stat Number ── */
+  .stat-number {
+    font-family: var(--font-mono);
+    @apply font-semibold tracking-tight;
+  }
+
+  /* ── Section Label ── */
+  .section-label {
+    font-family: var(--font-display);
+    @apply text-xs font-bold uppercase tracking-widest text-ink-400;
+    letter-spacing: 0.12em;
+  }
+
+  /* ── Divider ── */
+  .hairline {
+    @apply border-0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 20%,
+      rgba(255, 255, 255, 0.06) 80%,
+      transparent 100%
+    );
+  }
+
+  .light .hairline {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.06) 20%,
+      rgba(0, 0, 0, 0.06) 80%,
+      transparent 100%
+    );
+  }
+
+  /* ── Input Field ── */
+  .field {
+    @apply w-full rounded-xl border px-4 py-2.5 text-sm transition-all duration-200;
+    font-family: var(--font-body);
+    background: #1a1714;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #f0e8dc;
+  }
+  .field::placeholder { color: #5c5650; }
+  .field:focus {
+    @apply outline-none;
+    border-color: rgba(212, 120, 44, 0.4);
+    box-shadow: 0 0 0 3px rgba(212, 120, 44, 0.08);
+  }
+
+  .light .field {
+    background: #fdfaf5;
+    border-color: rgba(0, 0, 0, 0.08);
+    color: #2d2a26;
+  }
+  .light .field::placeholder { color: #b5aca0; }
+  .light .field:focus {
+    border-color: rgba(180, 100, 36, 0.4);
+    box-shadow: 0 0 0 3px rgba(180, 100, 36, 0.08);
   }
 }
+
+/* ═══════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════ */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 120, 44, 0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(212, 120, 44, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-in {
+  animation: fade-in-up 0.5s ease-out both;
+}
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.30s; }

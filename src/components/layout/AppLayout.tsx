@@ -18,12 +18,19 @@ export function AppLayout() {
   }, [initDefaults])
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-ink-900 text-ink-100">
       <Sidebar />
-      <div className={cn('transition-all duration-200', collapsed ? 'ml-16' : 'ml-60')}>
+      <div className={cn('transition-all duration-300', collapsed ? 'ml-[68px]' : 'ml-60')}>
         <Header />
         <main>
-          <Suspense fallback={<div className="flex justify-center py-20"><LoadingSpinner size="lg" /></div>}>
+          <Suspense fallback={
+            <div className="flex justify-center py-20">
+              <div className="flex flex-col items-center gap-4">
+                <LoadingSpinner size="lg" />
+                <p className="text-sm text-ink-500">加载中...</p>
+              </div>
+            </div>
+          }>
             <Routes>
               {routes.map((r) => (
                 <Route key={r.path} path={r.path} element={<r.element />} />

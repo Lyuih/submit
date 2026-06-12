@@ -13,16 +13,16 @@ interface TabsProps {
 
 export function Tabs({ tabs, activeKey, onChange }: TabsProps) {
   return (
-    <div className="flex gap-1 rounded-lg bg-gray-100 dark:bg-gray-800 p-1">
+    <div className="flex gap-1 rounded-xl bg-ink-800/80 border border-white/[0.04] p-1">
       {tabs.map((tab) => (
         <button
           key={tab.key}
           onClick={() => onChange(tab.key)}
           className={cn(
-            'flex-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors cursor-pointer',
+            'flex-1 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer',
             activeKey === tab.key
-              ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm'
-              : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+              ? 'bg-ink-700 text-ink-100 shadow-sm'
+              : 'text-ink-400 hover:text-ink-200'
           )}
         >
           {tab.label}

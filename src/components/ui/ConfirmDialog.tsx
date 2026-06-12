@@ -26,11 +26,16 @@ export function ConfirmDialog({
   return (
     <Modal open={open} onClose={onClose} size="sm">
       <div className="text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
-          <AlertTriangle className="h-6 w-6 text-red-600 dark:text-red-400" />
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-terra-500/10 border border-terra-500/15">
+          <AlertTriangle className="h-6 w-6 text-terra-400" />
         </div>
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{message}</p>
+        <h3
+          className="text-lg font-bold"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          {title}
+        </h3>
+        <p className="mt-2 text-sm text-ink-400">{message}</p>
       </div>
       <div className="mt-6 flex gap-3 justify-center">
         <Button variant="secondary" onClick={onClose}>{cancelText}</Button>

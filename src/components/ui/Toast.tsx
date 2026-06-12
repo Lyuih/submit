@@ -35,22 +35,22 @@ export const toast = {
   info: (msg: string) => useToastStore.getState().addToast('info', msg),
 }
 
-const icons: Record<ToastType, typeof CheckCircle> = {
+const icons = {
   success: CheckCircle,
   error: XCircle,
   info: AlertCircle,
 }
 
-const colors: Record<ToastType, string> = {
-  success: 'border-green-500 bg-green-50 dark:bg-green-950',
-  error: 'border-red-500 bg-red-50 dark:bg-red-950',
-  info: 'border-blue-500 bg-blue-50 dark:bg-blue-950',
+const styles: Record<ToastType, string> = {
+  success: 'border-sage-400/30 bg-ink-800/95',
+  error: 'border-terra-400/30 bg-ink-800/95',
+  info: 'border-blue-400/30 bg-ink-800/95',
 }
 
 const iconColors: Record<ToastType, string> = {
-  success: 'text-green-500',
-  error: 'text-red-500',
-  info: 'text-blue-500',
+  success: 'text-sage-400',
+  error: 'text-terra-400',
+  info: 'text-blue-400',
 }
 
 export function ToastContainer() {
@@ -60,20 +60,21 @@ export function ToastContainer() {
   if (!mounted) return null
 
   return (
-    <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2">
+    <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2">
       {toasts.map((t) => {
         const Icon = icons[t.type]
         return (
           <div
             key={t.id}
             className={cn(
-              'flex items-center gap-3 px-4 py-3 rounded-lg border shadow-lg min-w-[300px] animate-in slide-in-from-right',
-              colors[t.type]
+              'flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-xl min-w-[300px]',
+              'animate-[slide-in-right_0.3s_ease-out]',
+              styles[t.type]
             )}
           >
-            <Icon className={cn('h-5 w-5 shrink-0', iconColors[t.type])} />
-            <p className="text-sm flex-1 text-gray-800 dark:text-gray-200">{t.message}</p>
-            <button onClick={() => removeToast(t.id)} className="text-gray-400 hover:text-gray-600 cursor-pointer">
+            <Icon className={cn('h-4 w-4 shrink-0', iconColors[t.type])} />
+            <p className="text-sm flex-1 text-ink-100">{t.message}</p>
+            <button onClick={() => removeToast(t.id)} className="text-ink-500 hover:text-ink-300 cursor-pointer transition-colors">
               <X size={14} />
             </button>
           </div>

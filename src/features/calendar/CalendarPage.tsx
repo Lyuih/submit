@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
 import { useUIStore } from '@/stores/uiStore'
 import { useInterviewStore } from '@/stores/interviewStore'
 import { useApplicationStore } from '@/stores/applicationStore'
@@ -15,7 +14,7 @@ import {
   addMonths, subMonths, addWeeks, subWeeks, addDays, subDays,
   parseISO,
 } from '@/lib/date'
-import { ChevronLeft, ChevronRight, Plus, Video, Phone, MapPin, Calendar } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus, Video, Phone, MapPin } from 'lucide-react'
 
 export default function CalendarPage() {
   const calendarView = useUIStore((s) => s.calendarView)
@@ -26,14 +25,9 @@ export default function CalendarPage() {
   const navigate = useNavigate()
 
   const [currentDate, setCurrentDate] = useState(new Date())
-  const [showMini, setShowMini] = useState(true)
 
-  const today = new Date()
-
-  // Get interviews for visible range
   const visibleInterviews = useMemo(() => {
     const activeInterviews = interviews.filter((i) => i.status !== 'cancelled')
-    // For month view, get full grid range
     let start: Date, end: Date
     if (calendarView === 'month') {
       const days = getMonthGridDays(currentDate)
@@ -66,21 +60,21 @@ export default function CalendarPage() {
 
   const goToToday = () => setCurrentDate(new Date())
 
-  const interviewTypeIcon = (type: string) => {
+  const typeIconMap = (type: string) => {
     switch (type) {
-      case 'video': return <Video size={12} />
-      case 'phone': return <Phone size={12} />
-      case 'onsite': return <MapPin size={12} />
-      default: return <Calendar size={12} />
+      case 'video': return <Video size={11} />
+      case 'phone': return <Phone size={11} />
+      case 'onsite': return <MapPin size={11} />
+      default: return null
     }
   }
 
-  const typeColor = (type: string) => {
+  const typeStyle = (type: string) => {
     switch (type) {
-      case 'video': return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-      case 'phone': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
-      case 'onsite': return 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400'
-      default: return 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
+      case 'video': return 'bg-sage-400/15 text-sage-400 border-sage-400/20'
+      case 'phone': return 'bg-blue-400/15 text-blue-400 border-blue-400/20'
+      case 'onsite': return 'bg-purple-400/15 text-purple-400 border-purple-400/20'
+      default: return 'bg-ink-400/10 text-ink-400'
     }
   }
 
@@ -89,7 +83,7 @@ export default function CalendarPage() {
     : calendarView === 'week'
       ? (() => {
           const days = getWeekDays(currentDate)
-          return `${formatDate(days[0])} - ${formatDate(days[6])}`
+          return `${formatDate(days[0])} — ${formatDate(days[6])}`
         })()
       : formatDate(currentDate)
 
@@ -97,17 +91,17 @@ export default function CalendarPage() {
     <div className="page-container">
       <div className="page-header">
         <h1 className="page-title">面试日历</h1>
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-lg bg-gray-100 dark:bg-gray-800 p-1">
+        <div className="flex items-center gap-3">
+          <div className="flex rounded-xl bg-ink-800/80 border border-white/[0.04] p-1">
             {(['month', 'week', 'day'] as const).map((v) => (
               <button
                 key={v}
                 onClick={() => setCalendarView(v)}
                 className={cn(
-                  'px-3 py-1.5 text-sm font-medium rounded-md transition-colors cursor-pointer',
+                  'px-4 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 cursor-pointer',
                   calendarView === v
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400'
+                    ? 'bg-ink-700 text-ink-100 shadow-sm'
+                    : 'text-ink-400 hover:text-ink-200'
                 )}
               >
                 {v === 'month' ? '月' : v === 'week' ? '周' : '日'}
@@ -121,13 +115,24 @@ export default function CalendarPage() {
       </div>
 
       {/* Navigation */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-3">
-          <button onClick={() => navigateDate('prev')} className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 cursor-pointer">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-4">
+          <button
+            onClick={() => navigateDate('prev')}
+            className="p-2 rounded-xl hover:bg-ink-700/50 text-ink-400 hover:text-ink-200 transition-all cursor-pointer"
+          >
             <ChevronLeft size={20} />
           </button>
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{title}</h2>
-          <button onClick={() => navigateDate('next')} className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 cursor-pointer">
+          <h2
+            className="text-xl font-bold tracking-tight"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            {title}
+          </h2>
+          <button
+            onClick={() => navigateDate('next')}
+            className="p-2 rounded-xl hover:bg-ink-700/50 text-ink-400 hover:text-ink-200 transition-all cursor-pointer"
+          >
             <ChevronRight size={20} />
           </button>
         </div>
@@ -136,61 +141,48 @@ export default function CalendarPage() {
 
       {/* Calendar Grid */}
       {calendarView === 'month' && (
-        <MonthView
+        <MonthViewComponent
           currentDate={currentDate}
           interviews={visibleInterviews}
           getApplicationById={getApplicationById}
           getCompanyById={getCompanyById}
           onDateClick={(d) => { setCurrentDate(d); setCalendarView('day') }}
           onInterviewClick={(id) => navigate(`/applications/${id}`)}
-          typeColor={typeColor}
-          interviewTypeIcon={interviewTypeIcon}
+          typeStyle={typeStyle}
+          typeIconMap={typeIconMap}
           formatTime={formatTime}
         />
       )}
 
-      {calendarView === 'week' && (
-        <WeekDayView
+      {(calendarView === 'week' || calendarView === 'day') && (
+        <TimeGridView
           currentDate={currentDate}
           interviews={visibleInterviews}
           getApplicationById={getApplicationById}
           getCompanyById={getCompanyById}
           onInterviewClick={(id) => navigate(`/applications/${id}`)}
-          typeColor={typeColor}
-          interviewTypeIcon={interviewTypeIcon}
-          isWeek
-        />
-      )}
-
-      {calendarView === 'day' && (
-        <WeekDayView
-          currentDate={currentDate}
-          interviews={visibleInterviews}
-          getApplicationById={getApplicationById}
-          getCompanyById={getCompanyById}
-          onInterviewClick={(id) => navigate(`/applications/${id}`)}
-          typeColor={typeColor}
-          interviewTypeIcon={interviewTypeIcon}
-          isWeek={false}
+          typeStyle={typeStyle}
+          typeIconMap={typeIconMap}
+          isWeek={calendarView === 'week'}
         />
       )}
     </div>
   )
 }
 
-// MonthView Component
-function MonthView({
+/* ── Month View ── */
+function MonthViewComponent({
   currentDate, interviews, getApplicationById, getCompanyById,
-  onDateClick, onInterviewClick, typeColor, interviewTypeIcon, formatTime,
+  onDateClick, onInterviewClick, typeStyle, typeIconMap, formatTime,
 }: {
   currentDate: Date
   interviews: ReturnType<typeof useInterviewStore.getState>['interviews']
-  getApplicationById: ReturnType<typeof useApplicationStore.getState>['getApplicationById']
-  getCompanyById: ReturnType<typeof useCompanyStore.getState>['getCompanyById']
+  getApplicationById: (id: string) => ReturnType<typeof useApplicationStore.getState>['applications'][0] | undefined
+  getCompanyById: (id: string) => ReturnType<typeof useCompanyStore.getState>['companies'][0] | undefined
   onDateClick: (d: Date) => void
   onInterviewClick: (id: string) => void
-  typeColor: (t: string) => string
-  interviewTypeIcon: (t: string) => React.ReactNode
+  typeStyle: (t: string) => string
+  typeIconMap: (t: string) => React.ReactNode
   formatTime: (d: Date | string) => string
 }) {
   const days = getMonthGridDays(currentDate)
@@ -198,13 +190,19 @@ function MonthView({
 
   return (
     <Card className="overflow-hidden">
-      <div className="grid grid-cols-7 border-b border-gray-200 dark:border-gray-700">
+      {/* Header row */}
+      <div className="grid grid-cols-7">
         {weekDays.map((d) => (
-          <div key={d} className="py-3 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50">
+          <div
+            key={d}
+            className="py-3.5 text-center text-[11px] font-bold uppercase tracking-widest text-ink-500 bg-ink-800/30 border-b border-white/[0.03]"
+            style={{ fontFamily: 'var(--font-body)' }}
+          >
             {d}
           </div>
         ))}
       </div>
+      {/* Day cells */}
       <div className="grid grid-cols-7">
         {days.map((day, i) => {
           const dayInterviews = interviews.filter((iv) => isSameDay(parseISO(iv.scheduled_at), day))
@@ -216,20 +214,23 @@ function MonthView({
               key={i}
               onClick={() => onDateClick(day)}
               className={cn(
-                'min-h-[100px] p-2 border-b border-r border-gray-100 dark:border-gray-800 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors',
-                !inMonth && 'bg-gray-50/50 dark:bg-gray-900/30',
-                today && 'bg-primary-50/50 dark:bg-primary-900/10'
+                'min-h-[108px] p-2.5 border-b border-r border-white/[0.02] cursor-pointer transition-colors duration-150',
+                'hover:bg-ink-700/20',
+                !inMonth && 'opacity-25',
+                today && 'bg-accent-500/5 ring-1 ring-accent-500/10 ring-inset'
               )}
             >
               <span className={cn(
-                'inline-flex items-center justify-center w-7 h-7 rounded-full text-sm',
-                today && 'bg-primary-600 text-white font-bold',
-                !today && !inMonth && 'text-gray-300 dark:text-gray-600',
-                !today && inMonth && 'text-gray-700 dark:text-gray-300',
-              )}>
+                'inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-semibold mb-1.5',
+                today && 'bg-accent-500 text-white shadow-md shadow-accent-500/20',
+                !today && inMonth && 'text-ink-300',
+                !today && !inMonth && 'text-ink-600',
+              )}
+                style={{ fontFamily: today ? 'var(--font-body)' : 'var(--font-mono)' }}
+              >
                 {day.getDate()}
               </span>
-              <div className="mt-1 space-y-0.5">
+              <div className="space-y-1">
                 {dayInterviews.slice(0, 3).map((iv) => {
                   const app = getApplicationById(iv.application_id)
                   const company = app ? getCompanyById(app.company_id) : null
@@ -237,15 +238,21 @@ function MonthView({
                     <div
                       key={iv.id}
                       onClick={(e) => { e.stopPropagation(); onInterviewClick(iv.application_id) }}
-                      className={cn('text-[11px] px-1.5 py-0.5 rounded truncate flex items-center gap-1', typeColor(iv.type))}
+                      className={cn(
+                        'text-[10px] px-1.5 py-0.5 rounded-md truncate flex items-center gap-1 border',
+                        typeStyle(iv.type),
+                        'hover:brightness-125 transition-all'
+                      )}
                     >
-                      <span className="shrink-0">{interviewTypeIcon(iv.type)}</span>
-                      <span className="truncate">{formatTime(iv.scheduled_at)} {company?.name}</span>
+                      <span className="shrink-0">{typeIconMap(iv.type)}</span>
+                      <span className="truncate opacity-90">{formatTime(iv.scheduled_at)} {company?.name}</span>
                     </div>
                   )
                 })}
                 {dayInterviews.length > 3 && (
-                  <p className="text-[10px] text-gray-400 pl-1">+{dayInterviews.length - 3} 更多</p>
+                  <p className="text-[10px] text-ink-500 pl-1 font-medium">
+                    +{dayInterviews.length - 3} 更多
+                  </p>
                 )}
               </div>
             </div>
@@ -256,42 +263,66 @@ function MonthView({
   )
 }
 
-// Week/Day View Component
-function WeekDayView({
+/* ── Time Grid (Week / Day) ── */
+function TimeGridView({
   currentDate, interviews, getApplicationById, getCompanyById,
-  onInterviewClick, typeColor, interviewTypeIcon, isWeek,
+  onInterviewClick, typeStyle, typeIconMap, isWeek,
 }: {
   currentDate: Date
   interviews: ReturnType<typeof useInterviewStore.getState>['interviews']
-  getApplicationById: ReturnType<typeof useApplicationStore.getState>['getApplicationById']
-  getCompanyById: ReturnType<typeof useCompanyStore.getState>['getCompanyById']
+  getApplicationById: (id: string) => ReturnType<typeof useApplicationStore.getState>['applications'][0] | undefined
+  getCompanyById: (id: string) => ReturnType<typeof useCompanyStore.getState>['companies'][0] | undefined
   onInterviewClick: (id: string) => void
-  typeColor: (t: string) => string
-  interviewTypeIcon: (t: string) => React.ReactNode
+  typeStyle: (t: string) => string
+  typeIconMap: (t: string) => React.ReactNode
   isWeek: boolean
 }) {
   const days = isWeek ? getWeekDays(currentDate) : [currentDate]
-  const hours = Array.from({ length: 16 }, (_, i) => i + 7) // 7:00 - 22:00
+  const hours = Array.from({ length: 14 }, (_, i) => i + 8) // 8:00 - 21:00
+  const dayLabels = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 
   return (
     <Card className="overflow-hidden">
-      <div className={cn('grid border-b border-gray-200 dark:border-gray-700', isWeek ? 'grid-cols-[60px_repeat(7,1fr)]' : 'grid-cols-[60px_1fr]')}>
-        <div className="py-2 bg-gray-50 dark:bg-gray-800/50" />
+      {/* Day headers */}
+      <div className={cn(
+        'grid border-b border-white/[0.03] bg-ink-800/20',
+        isWeek ? 'grid-cols-[56px_repeat(7,1fr)]' : 'grid-cols-[56px_1fr]'
+      )}>
+        <div className="py-2" />
         {days.map((day, i) => (
-          <div key={i} className={cn('py-3 text-center', isToday(day) && 'bg-primary-50/50 dark:bg-primary-900/10')}>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              {['周一', '周二', '周三', '周四', '周五', '周六', '周日'][(day.getDay() + 6) % 7]}
+          <div
+            key={i}
+            className={cn(
+              'py-3 text-center',
+              isToday(day) && 'bg-accent-500/5'
+            )}
+          >
+            <p className="text-[10px] text-ink-500 uppercase tracking-wider font-medium">
+              {dayLabels[(day.getDay() + 6) % 7]}
             </p>
-            <p className={cn('text-lg font-semibold', isToday(day) ? 'text-primary-600' : 'text-gray-900 dark:text-gray-100')}>
+            <p
+              className={cn(
+                'text-lg font-bold mt-0.5',
+                isToday(day) ? 'text-accent-400' : 'text-ink-200'
+              )}
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
               {day.getDate()}
             </p>
           </div>
         ))}
       </div>
+      {/* Time grid */}
       <div className="overflow-y-auto max-h-[600px]">
         {hours.map((hour) => (
-          <div key={hour} className={cn('grid border-b border-gray-50 dark:border-gray-800/30', isWeek ? 'grid-cols-[60px_repeat(7,1fr)]' : 'grid-cols-[60px_1fr]')}>
-            <div className="py-2 pr-2 text-right text-[11px] text-gray-400 dark:text-gray-500">
+          <div
+            key={hour}
+            className={cn(
+              'grid border-b border-white/[0.015]',
+              isWeek ? 'grid-cols-[56px_repeat(7,1fr)]' : 'grid-cols-[56px_1fr]'
+            )}
+          >
+            <div className="py-2.5 pr-3 text-right text-[10px] text-ink-500 font-medium">
               {`${hour}:00`}
             </div>
             {days.map((day, di) => {
@@ -300,7 +331,7 @@ function WeekDayView({
                 return isSameDay(d, day) && d.getHours() === hour
               })
               return (
-                <div key={di} className="py-1 px-1 min-h-[40px] relative">
+                <div key={di} className="py-1 px-1 min-h-[44px]">
                   {hourInterviews.map((iv) => {
                     const app = getApplicationById(iv.application_id)
                     const company = app ? getCompanyById(app.company_id) : null
@@ -308,13 +339,17 @@ function WeekDayView({
                       <div
                         key={iv.id}
                         onClick={() => onInterviewClick(iv.application_id)}
-                        className={cn('text-xs p-1.5 rounded mb-0.5 cursor-pointer hover:opacity-80 transition-opacity', typeColor(iv.type))}
+                        className={cn(
+                          'text-[11px] p-2 rounded-lg mb-0.5 cursor-pointer border transition-all duration-150',
+                          'hover:brightness-125 hover:scale-[1.02]',
+                          typeStyle(iv.type)
+                        )}
                       >
-                        <div className="flex items-center gap-1">
-                          {interviewTypeIcon(iv.type)}
-                          <span className="font-medium truncate">{company?.name}</span>
+                        <div className="flex items-center gap-1.5">
+                          <span className="shrink-0">{typeIconMap(iv.type)}</span>
+                          <span className="font-semibold truncate">{company?.name}</span>
                         </div>
-                        <p className="truncate text-[10px] opacity-75">{app?.position}</p>
+                        <p className="truncate opacity-75 mt-0.5 text-[10px]">{app?.position}</p>
                       </div>
                     )
                   })}

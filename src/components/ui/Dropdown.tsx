@@ -13,9 +13,7 @@ export function Dropdown({ trigger, children, align = 'right' }: DropdownProps) 
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false)
-      }
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
     }
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
@@ -29,7 +27,8 @@ export function Dropdown({ trigger, children, align = 'right' }: DropdownProps) 
       {open && (
         <div
           className={cn(
-            'absolute top-full mt-2 min-w-[180px] rounded-lg border bg-white dark:bg-gray-900 dark:border-gray-700 shadow-lg py-1 z-50',
+            'absolute top-full mt-2 min-w-[180px] rounded-xl border border-white/[0.04] bg-ink-800 shadow-2xl shadow-black/50 backdrop-blur-xl py-1 z-50',
+            'animate-[fade-in-up_0.15s_ease-out]',
             align === 'right' ? 'right-0' : 'left-0'
           )}
           onClick={() => setOpen(false)}
@@ -54,10 +53,10 @@ export function DropdownItem({
     <button
       onClick={onClick}
       className={cn(
-        'w-full text-left px-3 py-2 text-sm transition-colors cursor-pointer',
+        'w-full text-left px-4 py-2.5 text-sm transition-colors cursor-pointer',
         danger
-          ? 'text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20'
-          : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+          ? 'text-terra-400 hover:bg-terra-500/10'
+          : 'text-ink-300 hover:bg-ink-700/50 hover:text-ink-100'
       )}
     >
       {children}
