@@ -134,22 +134,22 @@ export default function SettingsPage() {
       {/* Process Templates */}
       <Card className="p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">流程模板</h2>
+          <h2 className="text-base font-semibold text-ink-900 dark:text-ink-100">流程模板</h2>
           <Button size="sm" onClick={openNewTemplate}>
             <Plus size={14} /> 新建模板
           </Button>
         </div>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">自定义招聘流程步骤，创建投递时可选择不同的模板。</p>
+        <p className="text-sm text-ink-500 dark:text-ink-400 mb-4">自定义招聘流程步骤，创建投递时可选择不同的模板。</p>
         {templates.length === 0 ? (
           <EmptyState title="暂无自定义模板" description="系统已预置默认模板" />
         ) : (
           <div className="space-y-2">
             {templates.map((t) => (
-              <div key={t.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+              <div key={t.id} className="flex items-center justify-between p-3 rounded-lg bg-ink-50 dark:bg-ink-800">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-gray-900 dark:text-gray-100">{t.name}</span>
-                  {t.is_default && <Badge color="bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400"><Star size={10} className="mr-0.5 inline" />默认</Badge>}
-                  <span className="text-xs text-gray-400">{t.steps.length} 步</span>
+                  <span className="text-sm font-medium text-ink-900 dark:text-ink-100">{t.name}</span>
+                  {t.is_default && <Badge color="bg-accent-50 text-accent-600 dark:bg-accent-500/10 dark:text-accent-400"><Star size={10} className="mr-0.5 inline" />默认</Badge>}
+                  <span className="text-xs text-ink-400">{t.steps.length} 步</span>
                 </div>
                 <div className="flex gap-1">
                   {!t.is_default && (
@@ -172,11 +172,11 @@ export default function SettingsPage() {
 
       {/* Notifications */}
       <Card className="p-6 mb-6">
-        <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100 mb-4">通知提醒</h2>
+        <h2 className="text-base font-semibold text-ink-900 dark:text-ink-100 mb-4">通知提醒</h2>
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-gray-700 dark:text-gray-300">浏览器通知</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <p className="text-sm text-ink-700 dark:text-ink-300">浏览器通知</p>
+            <p className="text-xs text-ink-500 dark:text-ink-400 mt-1">
               {permission === 'granted' ? '已启用，面试前会收到提醒' :
                permission === 'denied' ? '已拒绝，请在浏览器设置中开启' :
                '点击按钮开启通知权限'}
@@ -196,8 +196,8 @@ export default function SettingsPage() {
 
       {/* Data Management */}
       <Card className="p-6 mb-6">
-        <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100 mb-4">数据管理</h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+        <h2 className="text-base font-semibold text-ink-900 dark:text-ink-100 mb-4">数据管理</h2>
+        <p className="text-sm text-ink-500 dark:text-ink-400 mb-4">
           当前存储用量: {storageSize}
         </p>
         <div className="flex flex-wrap gap-3">
@@ -226,11 +226,11 @@ export default function SettingsPage() {
             placeholder="例如: 大厂标准流程"
           />
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">流程步骤</label>
+            <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-2">流程步骤</label>
             <div className="space-y-2">
               {templateSteps.map((step, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <span className="text-xs text-gray-400 w-6 text-right">{i + 1}.</span>
+                  <span className="text-xs text-ink-400 w-6 text-right">{i + 1}.</span>
                   <Input
                     value={step.name}
                     onChange={(e) => updateStep(i, 'name', e.target.value)}
@@ -240,13 +240,13 @@ export default function SettingsPage() {
                   <select
                     value={step.type}
                     onChange={(e) => updateStep(i, 'type', e.target.value)}
-                    className="w-24 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-2 py-2 text-xs"
+                    className="w-24 rounded-lg border border-ink-200 dark:border-ink-600 bg-white dark:bg-ink-900 px-2 py-2 text-xs"
                   >
                     {stepTypeOptions.map((opt) => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
                     ))}
                   </select>
-                  <button onClick={() => removeStep(i)} className="p-1.5 text-gray-400 hover:text-red-500 cursor-pointer">
+                  <button onClick={() => removeStep(i)} className="p-1.5 text-ink-400 hover:text-red-500 cursor-pointer">
                     <X size={14} />
                   </button>
                 </div>

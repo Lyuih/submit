@@ -77,7 +77,7 @@ export default function CompanyFormPage() {
 
   return (
     <div className="page-container max-w-2xl">
-      <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mb-3 cursor-pointer">
+      <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-sm text-ink-500 dark:text-ink-400 hover:text-ink-800 dark:hover:text-ink-200 mb-3 cursor-pointer">
         <ArrowLeft size={16} /> 返回
       </button>
       <div className="page-header">
@@ -96,11 +96,11 @@ export default function CompanyFormPage() {
           <Input label="地点" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="例如: 北京" />
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">备注</label>
+            <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">备注</label>
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm resize-none h-24"
+              className="w-full rounded-lg border border-ink-200 dark:border-ink-600 bg-white dark:bg-ink-900 px-3 py-2 text-sm resize-none h-24"
               placeholder="关于这家公司的备注..."
             />
           </div>

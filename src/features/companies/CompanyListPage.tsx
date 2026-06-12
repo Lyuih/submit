@@ -48,7 +48,7 @@ export default function CompanyListPage() {
       </div>
 
       <div className="relative max-w-sm mb-6">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
         <Input
           placeholder="搜索公司..."
           value={search}
@@ -72,33 +72,33 @@ export default function CompanyListPage() {
               <Card key={c.id} className="p-5 hover:shadow-md transition-shadow cursor-pointer group" onClick={() => navigate(`/companies/${c.id}`)}>
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-600 dark:text-primary-400 font-bold text-lg shrink-0">
+                    <div className="h-12 w-12 rounded-lg bg-accent-50 dark:bg-accent-500/10 flex items-center justify-center text-accent-500 dark:text-accent-400 font-bold text-lg shrink-0">
                       {c.name.charAt(0)}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-semibold text-gray-900 dark:text-gray-100 truncate">{c.name}</h3>
+                      <h3 className="font-semibold text-ink-900 dark:text-ink-100 truncate">{c.name}</h3>
                       {(c.industry || c.size) && (
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                        <p className="text-xs text-ink-500 dark:text-ink-400 mt-0.5">
                           {[c.industry, c.size].filter(Boolean).join(' · ')}
                         </p>
                       )}
                       {c.location && (
-                        <p className="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1 mt-0.5">
+                        <p className="text-xs text-ink-400 dark:text-ink-500 flex items-center gap-1 mt-0.5">
                           <MapPin size={10} /> {c.location}
                         </p>
                       )}
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100 dark:border-gray-800">
-                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                <div className="flex items-center justify-between mt-3 pt-3 border-t border-ink-100 dark:border-ink-800">
+                  <span className="text-sm text-ink-500 dark:text-ink-400">
                     {appCount} 个投递岗位
                   </span>
                   <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => e.stopPropagation()}>
-                    <button onClick={() => navigate(`/companies/${c.id}/edit`)} className="p-1.5 rounded-lg text-gray-400 hover:text-primary-500 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
+                    <button onClick={() => navigate(`/companies/${c.id}/edit`)} className="p-1.5 rounded-lg text-ink-400 hover:text-accent-500 hover:bg-ink-50 dark:hover:bg-ink-800 cursor-pointer">
                       <Edit size={14} />
                     </button>
-                    <button onClick={() => setDeleteId(c.id)} className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
+                    <button onClick={() => setDeleteId(c.id)} className="p-1.5 rounded-lg text-ink-400 hover:text-terra-500 hover:bg-ink-50 dark:hover:bg-ink-800 cursor-pointer">
                       <Trash2 size={14} />
                     </button>
                   </div>

@@ -122,7 +122,7 @@ export default function ApplicationDetailPage() {
     <div className="page-container max-w-3xl">
       {/* Header */}
       <div className="mb-6">
-        <button onClick={() => navigate('/applications')} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-ink-400 dark:hover:text-gray-200 mb-3 cursor-pointer">
+        <button onClick={() => navigate('/applications')} className="flex items-center gap-1 text-sm text-ink-500 dark:text-ink-400 hover:text-ink-800 dark:hover:text-ink-200 mb-3 cursor-pointer">
           <ArrowLeft size={16} /> 返回列表
         </button>
         <div className="flex items-start justify-between flex-wrap gap-4">

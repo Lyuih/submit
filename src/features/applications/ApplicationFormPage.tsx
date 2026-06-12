@@ -119,7 +119,7 @@ export default function ApplicationFormPage() {
 
   return (
     <div className="page-container max-w-2xl">
-      <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-sm text-ink-500 hover:text-gray-700 dark:text-ink-400 dark:hover:text-gray-200 mb-3 cursor-pointer">
+      <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-sm text-ink-500 dark:text-ink-400 hover:text-ink-800 dark:hover:text-ink-200 mb-3 cursor-pointer">
         <ArrowLeft size={16} /> 返回
       </button>
       <div className="page-header">
