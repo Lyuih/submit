@@ -31,6 +31,8 @@ export default function SettingsPage() {
   const [templateName, setTemplateName] = useState('')
   const [templateSteps, setTemplateSteps] = useState<ProcessStep[]>([])
   const [showTemplateModal, setShowTemplateModal] = useState(false)
+  const [showClearDialog, setShowClearDialog] = useState(false)
+  const [deleteTemplateId, setDeleteTemplateId] = useState<string | null>(null)
 
   const { permission, requestPermission } = useNotification()
   const [storageSize, setStorageSize] = useState(getStorageSize())
@@ -160,8 +162,8 @@ export default function SettingsPage() {
                   <Button variant="ghost" size="sm" onClick={() => openEditTemplate(t)}>
                     <Edit size={14} />
                   </Button>
-                  <Button variant="ghost" size="sm" onClick={() => deleteTemplate(t.id)}>
-                    <Trash2 size={14} className="text-red-500" />
+                  <Button variant="ghost" size="sm" onClick={() => setDeleteTemplateId(t.id)}>
+                    <Trash2 size={14} className="text-terra-500" />
                   </Button>
                 </div>
               </div>
@@ -210,11 +212,37 @@ export default function SettingsPage() {
             </Button>
             <input type="file" accept=".json" onChange={handleImport} className="hidden" />
           </label>
-          <Button variant="danger" onClick={handleClearAll}>
+          <Button variant="danger" onClick={() => setShowClearDialog(true)}>
             <Trash2 size={14} /> 清除所有数据
           </Button>
         </div>
       </Card>
+
+      {/* Clear All Data Dialog */}
+      <ConfirmDialog
+        open={showClearDialog}
+        onClose={() => setShowClearDialog(false)}
+        onConfirm={handleClearAll}
+        title="清除所有数据"
+        message="这将永久删除所有公司、投递记录、面试安排、复盘笔记和流程模板。此操作不可撤销，建议先导出数据备份。"
+        confirmText="确认清除"
+      />
+
+      {/* Delete Template Dialog */}
+      <ConfirmDialog
+        open={!!deleteTemplateId}
+        onClose={() => setDeleteTemplateId(null)}
+        onConfirm={() => {
+          if (deleteTemplateId) {
+            deleteTemplate(deleteTemplateId)
+            setDeleteTemplateId(null)
+            toast.success('模板已删除')
+          }
+        }}
+        title="删除模板"
+        message="确定要删除这个流程模板吗？使用该模板的已有投递记录不受影响。"
+        confirmText="删除"
+      />
 
       {/* Template Editor Modal */}
       <Modal open={showTemplateModal} onClose={() => setShowTemplateModal(false)} title={editingTemplate ? '编辑模板' : '新建模板'} size="lg">
