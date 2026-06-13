@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { Header } from './Header'
@@ -12,10 +12,13 @@ import { routes } from '@/router'
 export function AppLayout() {
   const collapsed = useUIStore((s) => s.sidebarCollapsed)
   const initDefaults = useTemplateStore((s) => s.initDefaults)
+  const didInit = useRef(false)
 
   useEffect(() => {
+    if (didInit.current) return
+    didInit.current = true
     initDefaults()
-  }, [initDefaults])
+  }, [])
 
   return (
     <div className="min-h-screen bg-ink-50 dark:bg-ink-900 text-ink-900 dark:text-ink-100">

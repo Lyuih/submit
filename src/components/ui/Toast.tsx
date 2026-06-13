@@ -54,7 +54,8 @@ const iconColors: Record<ToastType, string> = {
 }
 
 export function ToastContainer() {
-  const { toasts, removeToast } = useToastStore()
+  const toasts = useToastStore((s) => s.toasts)
+  const removeToast = useToastStore((s) => s.removeToast)
   const [mounted, setMounted] = useState(false)
   useEffect(() => { setMounted(true) }, [])
   if (!mounted) return null

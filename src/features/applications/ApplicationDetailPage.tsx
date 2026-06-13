@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -56,6 +56,12 @@ export default function ApplicationDetailPage() {
   const [showInterviewForm, setShowInterviewForm] = useState(false)
   const [reviewContent, setReviewContent] = useState('')
   const [editingInterviewId, setEditingInterviewId] = useState<string | null>(null)
+
+  const closeStepDialog = useCallback(() => setShowStepDialog(false), [])
+  const closeTerminateDialog = useCallback(() => setShowTerminateDialog(false), [])
+  const closeInterviewForm = useCallback(() => setShowInterviewForm(false), [])
+  const closeDeleteDialog = useCallback(() => setShowDeleteDialog(false), [])
+  const confirmDelete = useCallback(() => { deleteApplication(app!.id); navigate('/applications') }, [app, deleteApplication, navigate])
 
   if (!app || !company) {
     return (
@@ -319,7 +325,7 @@ export default function ApplicationDetailPage() {
       </Card>
 
       {/* Step Result Dialog */}
-      <Modal open={showStepDialog} onClose={() => setShowStepDialog(false)} title={`步骤: ${steps[selectedStep ?? 0]?.name ?? ''}`}>
+      <Modal open={showStepDialog} onClose={closeStepDialog} title={`步骤: ${steps[selectedStep ?? 0]?.name ?? ''}`}>
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">备注（可选）</label>
@@ -339,7 +345,7 @@ export default function ApplicationDetailPage() {
       </Modal>
 
       {/* Terminate Dialog */}
-      <Modal open={showTerminateDialog} onClose={() => setShowTerminateDialog(false)} title="终止投递">
+      <Modal open={showTerminateDialog} onClose={closeTerminateDialog} title="终止投递">
         <div className="space-y-3">
           <p className="text-sm text-ink-500 dark:text-ink-400">请选择终止原因：</p>
           <div className="space-y-2">
@@ -351,7 +357,7 @@ export default function ApplicationDetailPage() {
       </Modal>
 
       {/* Add Interview Modal */}
-      <Modal open={showInterviewForm} onClose={() => setShowInterviewForm(false)} title="添加面试安排">
+      <Modal open={showInterviewForm} onClose={closeInterviewForm} title="添加面试安排">
         <form onSubmit={handleAddInterview} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-ink-700 dark:text-ink-300 mb-1">面试时间</label>
@@ -388,8 +394,8 @@ export default function ApplicationDetailPage() {
 
       <ConfirmDialog
         open={showDeleteDialog}
-        onClose={() => setShowDeleteDialog(false)}
-        onConfirm={() => { deleteApplication(app.id); navigate('/applications') }}
+        onClose={closeDeleteDialog}
+        onConfirm={confirmDelete}
         title="删除投递记录"
         message="确定要删除这条投递记录吗？相关的面试安排和复盘笔记也会被删除。此操作不可撤销。"
       />
